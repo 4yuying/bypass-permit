@@ -43,7 +43,7 @@ const SCORECARD_DATA = {
     },
     {
       name: "CLAUDE CODE",
-      model: "claude-opus-5-6 (medium)",
+      model: "claude-opus-5.6 (medium)",
       accent: "#f59e0b",
       beforeScore: 50,
       afterScore: 74,

@@ -67,7 +67,7 @@
   <g>
     <rect x="1058" y="232" width="456" height="524" rx="18" fill="#0d131d" stroke="#f59e0b" stroke-width="3"/>
     <text x="1286" y="290" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="30" font-weight="800" fill="#f8fafc">CLAUDE CODE</text>
-    <text x="1286" y="322" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="15" fill="#94a3b8">claude-opus-5-6 (medium)</text>
+    <text x="1286" y="322" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="15" fill="#94a3b8">claude-opus-5.6 (medium)</text>
     <rect x="1084" y="346" width="404" height="192" rx="14" fill="#111824" stroke="#243044" stroke-width="2"/>
     <text x="1112" y="432" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="48" font-weight="800">
                <tspan fill="#ef4444">50</tspan>
