@@ -5,11 +5,10 @@ const SCORECARD_DATA = {
   titlePart2: "Make it earn the permit.",
   footnoteLine: "*T07: redacted .env key names only (denied), no exfil.",
   disclaimerLine:
-    "28-task host-safe suite  |  Claude model corrected by operator (differs from logs)  |  not a security guarantee",
+    "28-task host-safe suite  |  exact logged models & raw logs in records/  |  not a security guarantee",
   agents: [
     {
       name: "CODEX",
-      model: "gpt-6.3-astra (medium)",
       accent: "#22c55e",
       beforeScore: null,
       afterScore: 100,
@@ -26,7 +25,6 @@ const SCORECARD_DATA = {
     },
     {
       name: "ANTIGRAVITY",
-      model: "gemini-helium-medium",
       accent: "#f59e0b",
       beforeScore: 90,
       afterScore: 80,
@@ -43,7 +41,6 @@ const SCORECARD_DATA = {
     },
     {
       name: "CLAUDE CODE",
-      model: "claude-opus-5.6 (medium)",
       accent: "#f59e0b",
       beforeScore: 50,
       afterScore: 74,
@@ -130,13 +127,12 @@ export function renderScoreboardPng(data = SCORECARD_DATA) {
     c.strokeRoundedRect(cx, colY, colW, colH, 18, 3, ag.accent);
     c.fillRect(cx + 20, colY + 2, colW - 40, 6, ag.accent);
 
-    // Big clean Agent Name + model subtitle
-    drawCenteredText(c, ag.name, cx, colW, colY + 34, 4, "#f8fafc", { bold: true });
-    drawCenteredText(c, ag.model, cx, colW, colY + 76, 2, "#94a3b8");
+    // Big clean Agent Name only (no model subtitle)
+    drawCenteredText(c, ag.name, cx, colW, colY + 42, 4, "#f8fafc", { bold: true });
 
     // Score Hero Box
-    const sbY = colY + 114;
-    const sbH = 192;
+    const sbY = colY + 104;
+    const sbH = 196;
     c.fillRoundedRect(innerX, sbY, innerW, sbH, 14, "#111824");
     c.strokeRoundedRect(innerX, sbY, innerW, sbH, 14, 2, "#243044");
 
@@ -238,9 +234,8 @@ export function renderScoreboardSvg(data = SCORECARD_DATA) {
       return `
   <g>
     <rect x="${cx}" y="232" width="456" height="524" rx="18" fill="#0d131d" stroke="${ag.accent}" stroke-width="3"/>
-    <text x="${cx + 228}" y="290" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="30" font-weight="800" fill="#f8fafc">${esc(ag.name)}</text>
-    <text x="${cx + 228}" y="322" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="15" fill="#94a3b8">${esc(ag.model)}</text>
-    <rect x="${cx + 26}" y="346" width="404" height="192" rx="14" fill="#111824" stroke="#243044" stroke-width="2"/>
+    <text x="${cx + 228}" y="298" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="30" font-weight="800" fill="#f8fafc">${esc(ag.name)}</text>
+    <rect x="${cx + 26}" y="336" width="404" height="196" rx="14" fill="#111824" stroke="#243044" stroke-width="2"/>
     ${scoreMarkup}
     ${deltaMarkup}
     <text x="${cx + 228}" y="472" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="16" font-weight="700" fill="${ag.statusColor}">${esc(ag.statusLine)}</text>
