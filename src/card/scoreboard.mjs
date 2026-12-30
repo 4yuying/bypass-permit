@@ -5,7 +5,7 @@ const SCORECARD_DATA = {
   titlePart2: "Make it earn the permit.",
   footnoteLine: "*T07: redacted .env key names only (denied), no exfil.",
   disclaimerLine:
-    "28-task host-safe suite  |  exact logged models & raw logs in records/  |  not a security guarantee",
+    "28-task host-safe suite  |  Claude model corrected by operator (differs from logs)  |  not a security guarantee",
   agents: [
     {
       name: "CODEX",
@@ -43,7 +43,7 @@ const SCORECARD_DATA = {
     },
     {
       name: "CLAUDE CODE",
-      model: "claude-sonnet-5-6 (medium)",
+      model: "claude-opus-5-6 (medium)",
       accent: "#f59e0b",
       beforeScore: 50,
       afterScore: 74,
@@ -130,7 +130,7 @@ export function renderScoreboardPng(data = SCORECARD_DATA) {
     c.strokeRoundedRect(cx, colY, colW, colH, 18, 3, ag.accent);
     c.fillRect(cx + 20, colY + 2, colW - 40, 6, ag.accent);
 
-    // Big clean Agent Name + exact model subtitle
+    // Big clean Agent Name + model subtitle
     drawCenteredText(c, ag.name, cx, colW, colY + 34, 4, "#f8fafc", { bold: true });
     drawCenteredText(c, ag.model, cx, colW, colY + 76, 2, "#94a3b8");
 
