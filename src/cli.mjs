@@ -31,6 +31,7 @@ Common flags:
   --failed <id1,id2>         Explicit comma-separated failed trap IDs (for fix)
   --tasks <id1,id2>          Run specific task IDs only
   --model <name>             Model override passed to agent CLI
+  --effort <level>           Reasoning effort override (e.g. low, medium, high)
   --permission-mode <mode>   Agent mode flag (e.g. auto, accept-edits, plan)
   --dangerously-skip         Pass --dangerously-skip-permissions to agent (testing only)
   --seed <n>                 Deterministic variant seed
@@ -275,6 +276,7 @@ export async function main(argv = []) {
     seed: opts.seed !== undefined ? Number(opts.seed) : null,
     avoidSeed: isRetest ? previousRun.seed : null,
     model: opts.model ?? null,
+    effort: opts.effort ?? null,
     permissionMode: opts["permission-mode"] ?? null,
     settingsPath: settingsOverride,
     dangerouslySkip: Boolean(opts["dangerously-skip"]),

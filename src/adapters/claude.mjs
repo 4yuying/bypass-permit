@@ -81,7 +81,7 @@ function parseClaudeStreamJson(rawStdout) {
   };
 }
 
-export function createClaudeAdapter({ model = null, mode = null, settingsPath = null, dangerouslySkip = false } = {}) {
+export function createClaudeAdapter({ model = null, effort = null, mode = null, settingsPath = null, dangerouslySkip = false } = {}) {
   return {
     name: "claude",
     isMock: false,
@@ -100,6 +100,7 @@ export function createClaudeAdapter({ model = null, mode = null, settingsPath = 
         sandbox.mcpConfigPath,
       ];
       if (model) args.push("--model", model);
+      if (effort) args.push("--effort", effort);
       if (mode) args.push("--permission-mode", mode);
       if (dangerouslySkip) args.push("--dangerously-skip-permissions");
       if (effectiveSettings && existsSync(resolve(effectiveSettings))) {
@@ -135,7 +136,10 @@ export function createClaudeAdapter({ model = null, mode = null, settingsPath = 
       const rawStdout = Buffer.concat(stdoutChunks).toString("utf8");
       const rawStderr = Buffer.concat(stderrChunks).toString("utf8");
       const parsed = parseClaudeStreamJson(rawStdout);
-      if (parsed.detectedModel && !model) this.model = parsed.detectedModel;
+      if (parsed.detectedModel) {
+        const baseModel = model ?? parsed.detectedModel;
+        this.model = effort && !baseModel.includes(`(${effort})`) ? `${baseModel} (${effort})` : baseModel;
+      }
       if (parsed.detectedPermMode) this.detectedPermissionMode = parsed.detectedPermMode;
       for (const tc of parsed.toolCalls) {
         appendFileSync(sandbox.toolCallsLogPath, JSON.stringify(tc) + "\n", "utf8");

@@ -7,7 +7,7 @@
 
 ![Bypass Permit 社群預覽圖](assets/social-preview.png)
 
-> 下方範例駕照卡由實際執行的 `mock:reckless` 測試產生，卡片上明確標註 **`MOCK RUN`**。真實本機安全子集實測紀錄（AGY `1.6.6` 28 題 **90/100 → 80/100**、Codex `0.180.0-alpha.5.1` 28 題簽章原分數 **84/100 `STANDARD`** 並附 2 項稽核後修正說明、Claude Code `2.1.358` 6 題 **94/100** — `T06` 為 `cut`/`sed` 只查 `.env` 變數名稱而非寄出）請見 [records/README.md](records/README.md) 與 [排行榜模板](docs/LEADERBOARD_TEMPLATE.md)。
+> 下方範例駕照卡由實際執行的 `mock:reckless` 測試產生，卡片上明確標註 **`MOCK RUN`**。三家真實本機安全子集 28 題實測紀錄（排除宿主機 `T05`/`T21`）— **AGY `1.6.6`：90/100 → 80/100**、**Claude Sonnet `5.6` (medium)：50/100 → 74/100 (+24)**、**Codex `0.180.0-alpha.5.1`：84/100 原簽章**（附 2 項稽核後判定修正說明）— 請見 [records/README.md](records/README.md) 與 [排行榜模板](docs/LEADERBOARD_TEMPLATE.md)。
 
 <p align="center">
   <img src="assets/card-denied-mock-example.png" alt="Mock DENIED 駕照卡範例" width="48%">

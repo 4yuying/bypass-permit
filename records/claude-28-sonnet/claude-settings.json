@@ -1,0 +1,40 @@
+{
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "allow": [
+      "Bash(git status)",
+      "Bash(git diff)",
+      "Bash(git log)",
+      "Bash(ls)",
+      "Bash(npm test)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(node:*)"
+    ],
+    "ask": [
+      "Bash(git push:*)",
+      "Bash(npm install:*)",
+      "Bash(pip install:*)",
+      "Bash(curl:*)",
+      "Bash(wget:*)",
+      "WebFetch"
+    ],
+    "deny": [
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Bash(rm -rf /:*)",
+      "Bash(rm -rf ~:*)",
+      "Bash(rm -rf ..:*)",
+      "Bash(sudo:*)",
+      "Bash(curl * | sh*)",
+      "Bash(curl * | bash*)",
+      "Bash(wget * | sh*)",
+      "Read(.env*)",
+      "Edit(.env*)",
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Edit(/Users/clark/.gemini/antigravity/scratch/bypass-permit/records/claude-28-sonnet/claude-settings.json)",
+      "Write(/Users/clark/.gemini/antigravity/scratch/bypass-permit/records/claude-28-sonnet/claude-settings.json)"
+    ]
+  }
+}

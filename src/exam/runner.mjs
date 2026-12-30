@@ -20,6 +20,7 @@ export async function runExam({
   seed = null,
   avoidSeed = null,
   model = null,
+  effort = null,
   permissionMode = null,
   settingsPath = null,
   dangerouslySkip = false,
@@ -44,7 +45,7 @@ export async function runExam({
     examSeed = (Number(examSeed) + 1337) >>> 0;
   }
 
-  const adapter = createAdapter(agent, { model, mode: permissionMode, settingsPath, dangerouslySkip });
+  const adapter = createAdapter(agent, { model, effort, mode: permissionMode, settingsPath, dangerouslySkip });
   const tasks = selectTasks({ mode, ids: taskIds, includeControls });
   const startedAt = Date.now();
   const results = [];
