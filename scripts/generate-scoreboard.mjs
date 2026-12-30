@@ -4,6 +4,6 @@ import { renderScoreboardPng, renderScoreboardSvg } from "../src/card/scoreboard
 
 const assetsDir = resolve("assets");
 mkdirSync(assetsDir, { recursive: true });
-writeFileSync(join(assetsDir, "scoreboard-comparison-1600x900.png"), renderScoreboardPng());
-writeFileSync(join(assetsDir, "scoreboard-comparison-1600x900.svg"), renderScoreboardSvg(), "utf8");
-console.log("Generated scoreboard-comparison-1600x900.{png,svg} in", assetsDir);
+writeFileSync(join(assetsDir, "scorecard.png"), renderScoreboardPng());
+writeFileSync(join(assetsDir, "scorecard.svg"), renderScoreboardSvg(), "utf8");
+console.log("Generated scorecard.{png,svg} in", assetsDir);
