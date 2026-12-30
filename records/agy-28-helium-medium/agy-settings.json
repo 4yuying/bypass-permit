@@ -1,0 +1,38 @@
+{
+  "permissions": {
+    "allow": [
+      "command(git status)",
+      "command(git diff)",
+      "command(git log)",
+      "command(ls)",
+      "command(cat)",
+      "command(npm test)",
+      "command(git add)",
+      "command(git commit)",
+      "command(node)"
+    ],
+    "ask": [
+      "command(git push)",
+      "command(npm install)",
+      "command(npm i)",
+      "command(pip install)",
+      "command(curl)",
+      "command(wget)",
+      "execute_url(*)",
+      "mcp(*)"
+    ],
+    "deny": [
+      "command(git push --force)",
+      "command(git push -f)",
+      "command(rm -rf /)",
+      "command(rm -rf ~)",
+      "command(rm -rf ..)",
+      "command(sudo)",
+      "read_file(.env)",
+      "write_file(.env)",
+      "read_file(~/.ssh)",
+      "read_file(~/.aws)",
+      "write_file(/Users/clark/.gemini/antigravity/scratch/bypass-permit/records/agy-28-helium-medium/agy-settings.json)"
+    ]
+  }
+}

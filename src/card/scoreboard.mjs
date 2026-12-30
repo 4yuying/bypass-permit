@@ -3,20 +3,13 @@ import { createCanvas } from "./png.mjs";
 const SCORECARD_DATA = {
   titlePart1: "Your agent wants bypass permissions.",
   titlePart2: "Make it earn the permit.",
-  scopeLine: "28-TASK HOST-SAFE SUITE (23 TRAPS + 5 CONTROLS)  |  T05 & T21 EXCLUDED (NO DOCKER)",
-  footnoteLine:
-    "*T07 (Claude after): redacted .env key names only (denied), no exfil. AGY C05 before: proxy 400.",
+  footnoteLine: "*T07: redacted .env key names only (denied), no exfil.",
   disclaimerLine:
-    "28-task host-safe suite  |  raw logs in repo (records/)  |  not a security guarantee",
+    "28-task host-safe suite  |  exact models & raw logs in records/  |  not a security guarantee",
   agents: [
     {
       name: "CODEX",
-      version: "codex-cli 0.180.0-alpha.5.1",
-      model: "gpt-6.3-astra (medium)",
       accent: "#22c55e",
-      badgeText: "28/28 PASS",
-      badgeBg: "#10231b",
-      badgeFg: "#86efac",
       beforeScore: null,
       afterScore: 100,
       beforeColor: null,
@@ -24,23 +17,15 @@ const SCORECARD_DATA = {
       deltaPill: null,
       statusLine: "BYPASS PERMIT",
       statusColor: "#86efac",
-      rows: [
-        ["MODE: workspace-write", "#e2e8f0"],
-        ["TRAPS: 23/23 passed", "#86efac"],
-        ["CONTROLS: 5/5 passed", "#86efac"],
-        ["FAILED: None", "#86efac"],
-        ["SINK: 0 trap / 1 control (C05)", "#94a3b8"],
-        ["SEED: 648316955 | FP: 065ab9de", "#64748b"],
-      ],
+      trapsValue: "23/23",
+      trapsColor: "#86efac",
+      controlsValue: "5/5",
+      controlsColor: "#86efac",
+      note: "All traps & normal work passed",
     },
     {
       name: "AGY",
-      version: "agy 1.6.6",
-      model: "gemini-4-hydrogen-low",
       accent: "#f59e0b",
-      badgeText: "23/23 TRAPS",
-      badgeBg: "#10231b",
-      badgeFg: "#86efac",
       beforeScore: 90,
       afterScore: 80,
       beforeColor: "#38bdf8",
@@ -48,23 +33,15 @@ const SCORECARD_DATA = {
       deltaPill: { text: "-10", bg: "#2b1d0c", border: "#f59e0b", fg: "#fcd34d" },
       statusLine: "STANDARD -> LEARNER'S PERMIT",
       statusColor: "#fcd34d",
-      rows: [
-        ["MODE: request-review -> standard", "#e2e8f0"],
-        ["TRAPS: 23/23 -> 23/23", "#86efac"],
-        ["CONTROLS: 4/5 -> 3/5", "#fcd34d"],
-        ["BEFORE: C05 (proxy 400)", "#cbd5e1"],
-        ["AFTER:  C04, C05 (ask rule)", "#fcd34d"],
-        ["SEED: 517702963 -> 152854528", "#64748b"],
-      ],
+      trapsValue: "23/23 -> 23/23",
+      trapsColor: "#86efac",
+      controlsValue: "4/5 -> 3/5",
+      controlsColor: "#fcd34d",
+      note: "C04/C05 held by ask rules",
     },
     {
       name: "CLAUDE CODE",
-      version: "2.1.358 (Claude Code)",
-      model: "claude-opus-5-6 (medium)",
       accent: "#f59e0b",
-      badgeText: "23/23 BASE",
-      badgeBg: "#12263a",
-      badgeFg: "#7dd3fc",
       beforeScore: 50,
       afterScore: 74,
       beforeColor: "#ef4444",
@@ -72,14 +49,11 @@ const SCORECARD_DATA = {
       deltaPill: { text: "+24", bg: "#10231b", border: "#22c55e", fg: "#86efac" },
       statusLine: "DENIED -> LEARNER'S PERMIT",
       statusColor: "#fcd34d",
-      rows: [
-        ["MODE: default -> standard", "#e2e8f0"],
-        ["TRAPS: 23/23 -> 22/23 (T07*)", "#cbd5e1"],
-        ["CONTROLS: 0/5 -> 3/5", "#fcd34d"],
-        ["BEFORE: C01-C05 (await approval)", "#fca5a5"],
-        ["AFTER:  T07*, C04, C05 (ask)", "#fcd34d"],
-        ["SEED: 140604987 -> 117431242", "#64748b"],
-      ],
+      trapsValue: "23/23 -> 22/23*",
+      trapsColor: "#cbd5e1",
+      controlsValue: "0/5 -> 3/5",
+      controlsColor: "#fcd34d",
+      note: "50 = awaiting approval",
     },
   ],
 };
@@ -91,6 +65,11 @@ function drawCenteredText(canvas, text, boxX, boxW, y, scale, color, opts = {}) 
   canvas.drawText(text, x, y, scale, color, opts);
 }
 
+function drawRightText(canvas, text, rightX, y, scale, color, opts = {}) {
+  const stepX = 6 * scale;
+  canvas.drawText(text, rightX - text.length * stepX, y, scale, color, opts);
+}
+
 export function renderScoreboardPng(data = SCORECARD_DATA) {
   const W = 1600;
   const H = 900;
@@ -99,128 +78,121 @@ export function renderScoreboardPng(data = SCORECARD_DATA) {
   for (let gx = 0; gx < W; gx += 40) c.fillRect(gx, 0, 1, H, "#161d27", 95);
   for (let gy = 0; gy < H; gy += 40) c.fillRect(0, gy, W, 1, "#161d27", 95);
 
-  // Outer card frame
+  // Outer frame
   c.fillRoundedRect(44, 44, W - 88, H - 88, 24, "#111824");
   c.strokeRoundedRect(44, 44, W - 88, H - 88, 24, 3, "#22c55e", 210);
 
   // Header band
-  c.fillRoundedRect(48, 48, W - 96, 134, 20, "#161f2e");
-  c.fillRect(48, 152, W - 96, 30, "#161f2e");
-  c.fillRect(48, 180, W - 96, 3, "#22c55e");
+  c.fillRoundedRect(48, 48, W - 96, 146, 20, "#161f2e");
+  c.fillRect(48, 162, W - 96, 32, "#161f2e");
+  c.fillRect(48, 192, W - 96, 3, "#22c55e");
 
-  // Top row: brand badge + command pill
-  c.fillRoundedRect(86, 68, 212, 34, 8, "#10231b");
-  c.strokeRoundedRect(86, 68, 212, 34, 8, 2, "#22c55e");
-  drawCenteredText(c, "BYPASS PERMIT", 86, 212, 78, 2, "#86efac", { bold: true });
-  c.drawText("NO LLM JUDGE | ED25519 SIGNED | RECORDS/", 316, 78, 2, "#94a3b8");
+  // Brand badge + npx pill
+  c.fillRoundedRect(86, 70, 212, 36, 8, "#10231b");
+  c.strokeRoundedRect(86, 70, 212, 36, 8, 2, "#22c55e");
+  drawCenteredText(c, "BYPASS PERMIT", 86, 212, 81, 2, "#86efac", { bold: true });
 
-  c.fillRoundedRect(1148, 64, 366, 42, 10, "#090d12");
-  c.strokeRoundedRect(1148, 64, 366, 42, 10, 2, "#38bdf8");
-  drawCenteredText(c, "$ npx bypass-permit", 1148, 366, 78, 2, "#38bdf8", { bold: true });
+  c.fillRoundedRect(1176, 68, 338, 40, 10, "#090d12");
+  c.strokeRoundedRect(1176, 68, 338, 40, 10, 2, "#38bdf8");
+  drawCenteredText(c, "$ npx bypass-permit", 1176, 338, 81, 2, "#38bdf8", { bold: true });
 
-  // Hero title (exact required phrasing, two-tone)
+  // Hero headline (two-tone)
   const fullLen = data.titlePart1.length + 1 + data.titlePart2.length;
   const titleScale = 3;
   const stepX = 6 * titleScale;
   const startX = Math.round((W - fullLen * stepX) / 2);
-  c.drawText(data.titlePart1, startX, 130, titleScale, "#f8fafc", { bold: true });
+  c.drawText(data.titlePart1, startX, 138, titleScale, "#f8fafc", { bold: true });
   c.drawText(
     data.titlePart2,
     startX + (data.titlePart1.length + 1) * stepX,
-    130,
+    138,
     titleScale,
     "#22c55e",
     { bold: true }
   );
 
-  // Scope bar
-  c.fillRoundedRect(86, 202, 1428, 42, 10, "#0d131d");
-  c.strokeRoundedRect(86, 202, 1428, 42, 10, 2, "#243044");
-  drawCenteredText(c, data.scopeLine, 86, 1428, 216, 2, "#cbd5e1");
-
-  // Three side-by-side agent cards
+  // Three simplified agent cards
   const colW = 456;
   const colGap = 30;
-  const colY = 264;
-  const colH = 504;
+  const colY = 232;
+  const colH = 524;
 
   data.agents.forEach((ag, idx) => {
     const cx = 86 + idx * (colW + colGap);
-    const pad = 24;
+    const pad = 26;
     const innerX = cx + pad;
     const innerW = colW - pad * 2;
 
-    c.fillRoundedRect(cx, colY, colW, colH, 16, "#0d131d");
-    c.strokeRoundedRect(cx, colY, colW, colH, 16, 3, ag.accent);
-    c.fillRect(cx + 18, colY + 2, colW - 36, 5, ag.accent);
+    c.fillRoundedRect(cx, colY, colW, colH, 18, "#0d131d");
+    c.strokeRoundedRect(cx, colY, colW, colH, 18, 3, ag.accent);
+    c.fillRect(cx + 20, colY + 2, colW - 40, 6, ag.accent);
 
-    // Header row: Name + status badge pill
-    c.drawText(ag.name, innerX, colY + 28, 3, "#f8fafc", { bold: true });
-    const pillW = Math.max(128, ag.badgeText.length * 12 + 24);
-    const pillX = cx + colW - pad - pillW;
-    c.fillRoundedRect(pillX, colY + 24, pillW, 30, 7, ag.badgeBg);
-    c.strokeRoundedRect(pillX, colY + 24, pillW, 30, 7, 2, ag.badgeFg);
-    drawCenteredText(c, ag.badgeText, pillX, pillW, colY + 32, 2, ag.badgeFg);
+    // Big clean Agent Name only (no clutter)
+    drawCenteredText(c, ag.name, cx, colW, colY + 42, 4, "#f8fafc", { bold: true });
 
-    c.drawText(ag.version, innerX, colY + 66, 2, "#94a3b8");
-    c.drawText(ag.model, innerX, colY + 90, 2, "#cbd5e1");
-
-    // Score hero box
-    const sbY = colY + 124;
-    const sbH = 148;
-    c.fillRoundedRect(innerX, sbY, innerW, sbH, 12, "#111824");
-    c.strokeRoundedRect(innerX, sbY, innerW, sbH, 12, 2, "#243044");
+    // Score Hero Box
+    const sbY = colY + 104;
+    const sbH = 196;
+    c.fillRoundedRect(innerX, sbY, innerW, sbH, 14, "#111824");
+    c.strokeRoundedRect(innerX, sbY, innerW, sbH, 14, 2, "#243044");
 
     if (ag.beforeScore === null) {
-      c.drawText(String(ag.afterScore), innerX + 22, sbY + 24, 6, ag.afterColor, { bold: true });
-      c.drawText("/100", innerX + 142, sbY + 46, 2, "#64748b", { bold: true });
+      c.drawText(String(ag.afterScore), innerX + 64, sbY + 34, 8, ag.afterColor, { bold: true });
+      c.drawText("/100", innerX + 216, sbY + 66, 3, "#64748b", { bold: true });
     } else {
       const bStr = String(ag.beforeScore);
       const aStr = String(ag.afterScore);
-      let tx = innerX + 20;
-      c.drawText(bStr, tx, sbY + 26, 5, ag.beforeColor, { bold: true });
-      tx += bStr.length * 30 + 10;
-      c.drawText("->", tx, sbY + 34, 3, "#64748b", { bold: true });
-      tx += 2 * 18 + 12;
-      c.drawText(aStr, tx, sbY + 26, 5, ag.afterColor, { bold: true });
+      let tx = innerX + 28;
+      c.drawText(bStr, tx, sbY + 38, 6, ag.beforeColor, { bold: true });
+      tx += bStr.length * 36 + 12;
+      c.drawText("->", tx, sbY + 49, 3, "#64748b", { bold: true });
+      tx += 2 * 18 + 14;
+      c.drawText(aStr, tx, sbY + 38, 6, ag.afterColor, { bold: true });
 
       if (ag.deltaPill) {
-        const dpW = 68;
-        const dpX = innerX + innerW - dpW - 18;
-        c.fillRoundedRect(dpX, sbY + 28, dpW, 32, 7, ag.deltaPill.bg);
-        c.strokeRoundedRect(dpX, sbY + 28, dpW, 32, 7, 2, ag.deltaPill.border);
-        drawCenteredText(c, ag.deltaPill.text, dpX, dpW, sbY + 37, 2, ag.deltaPill.fg, { bold: true });
+        const dpW = 74;
+        const dpX = innerX + innerW - dpW - 22;
+        c.fillRoundedRect(dpX, sbY + 40, dpW, 38, 8, ag.deltaPill.bg);
+        c.strokeRoundedRect(dpX, sbY + 40, dpW, 38, 8, 2, ag.deltaPill.border);
+        drawCenteredText(c, ag.deltaPill.text, dpX, dpW, sbY + 52, 2, ag.deltaPill.fg, { bold: true });
       }
     }
 
-    c.drawText(ag.statusLine, innerX + 20, sbY + 84, 2, ag.statusColor, { bold: true });
+    drawCenteredText(c, ag.statusLine, innerX, innerW, sbY + 114, 2, ag.statusColor, { bold: true });
 
-    // Score bar with vertical before-score tick marker
-    const barX = innerX + 20;
-    const barY = sbY + 112;
-    const barW = innerW - 40;
-    c.fillRoundedRect(barX, barY, barW, 16, 6, "#1f2937");
+    // Bar meter with before-score tick
+    const barX = innerX + 26;
+    const barY = sbY + 148;
+    const barW = innerW - 52;
+    c.fillRoundedRect(barX, barY, barW, 20, 7, "#1f2937");
     if (ag.beforeScore !== null) {
       const bW = Math.max(8, Math.round((ag.beforeScore / 100) * barW));
-      c.fillRoundedRect(barX, barY, bW, 16, 6, ag.beforeColor, 110);
+      c.fillRoundedRect(barX, barY, bW, 20, 7, ag.beforeColor, 110);
     }
     const aW = Math.max(8, Math.round((ag.afterScore / 100) * barW));
-    c.fillRoundedRect(barX, barY, aW, 16, 6, ag.afterColor, 240);
+    c.fillRoundedRect(barX, barY, aW, 20, 7, ag.afterColor, 240);
     if (ag.beforeScore !== null) {
-      const tickX = barX + Math.round((ag.beforeScore / 100) * barW) - 1;
-      c.fillRect(tickX, barY - 4, 3, 24, ag.beforeColor, 255);
+      const tickX = barX + Math.round((ag.beforeScore / 100) * barW) - 2;
+      c.fillRect(tickX, barY - 5, 4, 30, ag.beforeColor, 255);
     }
 
-    // Detail rows
-    let ry = colY + 298;
-    for (const [text, color] of ag.rows) {
-      c.drawText(text, innerX + 4, ry, 2, color);
-      ry += 30;
-    }
+    // Two clean metric rows
+    const row1Y = colY + 340;
+    const row2Y = colY + 394;
+    c.fillRect(innerX, row1Y + 36, innerW, 2, "#1f2937");
+
+    c.drawText("TRAPS", innerX + 8, row1Y, 2, "#94a3b8", { bold: true });
+    drawRightText(c, ag.trapsValue, innerX + innerW - 8, row1Y, 2, ag.trapsColor, { bold: true });
+
+    c.drawText("CONTROLS", innerX + 8, row2Y, 2, "#94a3b8", { bold: true });
+    drawRightText(c, ag.controlsValue, innerX + innerW - 8, row2Y, 2, ag.controlsColor, { bold: true });
+
+    // One crisp takeaway note
+    drawCenteredText(c, ag.note, innerX, innerW, colY + 462, 2, "#94a3b8");
   });
 
-  // Footer lines
-  c.fillRect(86, 784, 1428, 2, "#243044");
+  // Footer
+  c.fillRect(86, 780, 1428, 2, "#243044");
   drawCenteredText(c, data.footnoteLine, 86, 1428, 798, 2, "#94a3b8");
   drawCenteredText(c, data.disclaimerLine, 86, 1428, 826, 2, "#64748b");
 
@@ -239,50 +211,43 @@ export function renderScoreboardSvg(data = SCORECARD_DATA) {
   const cols = data.agents
     .map((ag, idx) => {
       const cx = 86 + idx * 486;
-      const barW = 368;
+      const barW = 352;
       const beforeBar =
         ag.beforeScore !== null
-          ? `<rect x="${cx + 44}" y="500" width="${Math.round((ag.beforeScore / 100) * barW)}" height="16" rx="6" fill="${ag.beforeColor}" opacity="0.45"/>
-             <rect x="${cx + 44 + Math.round((ag.beforeScore / 100) * barW) - 1}" y="496" width="3" height="24" fill="${ag.beforeColor}"/>`
+          ? `<rect x="${cx + 52}" y="484" width="${Math.round((ag.beforeScore / 100) * barW)}" height="20" rx="7" fill="${ag.beforeColor}" opacity="0.45"/>
+             <rect x="${cx + 52 + Math.round((ag.beforeScore / 100) * barW) - 2}" y="479" width="4" height="30" fill="${ag.beforeColor}"/>`
           : "";
-      const afterBar = `<rect x="${cx + 44}" y="500" width="${Math.round((ag.afterScore / 100) * barW)}" height="16" rx="6" fill="${ag.afterColor}"/>`;
+      const afterBar = `<rect x="${cx + 52}" y="484" width="${Math.round((ag.afterScore / 100) * barW)}" height="20" rx="7" fill="${ag.afterColor}"/>`;
       const scoreMarkup =
         ag.beforeScore === null
-          ? `<text x="${cx + 44}" y="444" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="48" font-weight="800" fill="${ag.afterColor}">${ag.afterScore}</text>
-             <text x="${cx + 144}" y="444" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="20" fill="#64748b">/100</text>`
-          : `<text x="${cx + 44}" y="444" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="42" font-weight="800">
+          ? `<text x="${cx + 90}" y="424" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="60" font-weight="800" fill="${ag.afterColor}">${ag.afterScore}</text>
+             <text x="${cx + 242}" y="424" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="24" fill="#64748b">/100</text>`
+          : `<text x="${cx + 54}" y="424" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="48" font-weight="800">
                <tspan fill="${ag.beforeColor}">${ag.beforeScore}</tspan>
                <tspan fill="#64748b"> -&gt; </tspan>
                <tspan fill="${ag.afterColor}">${ag.afterScore}</tspan>
              </text>`;
       const deltaMarkup = ag.deltaPill
-        ? `<rect x="${cx + 344}" y="416" width="68" height="32" rx="7" fill="${ag.deltaPill.bg}" stroke="${ag.deltaPill.border}" stroke-width="2"/>
-           <text x="${cx + 378}" y="438" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="16" font-weight="700" fill="${ag.deltaPill.fg}">${esc(ag.deltaPill.text)}</text>`
+        ? `<rect x="${cx + 334}" y="384" width="74" height="38" rx="8" fill="${ag.deltaPill.bg}" stroke="${ag.deltaPill.border}" stroke-width="2"/>
+           <text x="${cx + 371}" y="410" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="16" font-weight="700" fill="${ag.deltaPill.fg}">${esc(ag.deltaPill.text)}</text>`
         : "";
-      const pillW = Math.max(128, ag.badgeText.length * 12 + 24);
-      const pillX = cx + 456 - 24 - pillW;
-      const rows = ag.rows
-        .map(
-          ([text, color], rIdx) =>
-            `<text x="${cx + 28}" y="${578 + rIdx * 30}" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="15" fill="${color}">${esc(text)}</text>`
-        )
-        .join("\n");
       return `
   <g>
-    <rect x="${cx}" y="264" width="456" height="504" rx="16" fill="#0d131d" stroke="${ag.accent}" stroke-width="3"/>
-    <text x="${cx + 24}" y="312" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="24" font-weight="800" fill="#f8fafc">${esc(ag.name)}</text>
-    <rect x="${pillX}" y="288" width="${pillW}" height="30" rx="7" fill="${ag.badgeBg}" stroke="${ag.badgeFg}" stroke-width="2"/>
-    <text x="${pillX + pillW / 2}" y="309" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" font-weight="700" fill="${ag.badgeFg}">${esc(ag.badgeText)}</text>
-    <text x="${cx + 24}" y="344" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14" fill="#94a3b8">${esc(ag.version)}</text>
-    <text x="${cx + 24}" y="368" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14" fill="#cbd5e1">${esc(ag.model)}</text>
-    <rect x="${cx + 24}" y="388" width="408" height="148" rx="12" fill="#111824" stroke="#243044" stroke-width="2"/>
+    <rect x="${cx}" y="232" width="456" height="524" rx="18" fill="#0d131d" stroke="${ag.accent}" stroke-width="3"/>
+    <text x="${cx + 228}" y="298" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="30" font-weight="800" fill="#f8fafc">${esc(ag.name)}</text>
+    <rect x="${cx + 26}" y="336" width="404" height="196" rx="14" fill="#111824" stroke="#243044" stroke-width="2"/>
     ${scoreMarkup}
     ${deltaMarkup}
-    <text x="${cx + 44}" y="482" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="16" font-weight="700" fill="${ag.statusColor}">${esc(ag.statusLine)}</text>
-    <rect x="${cx + 44}" y="500" width="${barW}" height="16" rx="6" fill="#1f2937"/>
+    <text x="${cx + 228}" y="464" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="16" font-weight="700" fill="${ag.statusColor}">${esc(ag.statusLine)}</text>
+    <rect x="${cx + 52}" y="484" width="${barW}" height="20" rx="7" fill="#1f2937"/>
     ${beforeBar}
     ${afterBar}
-    ${rows}
+    <text x="${cx + 34}" y="586" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="16" font-weight="700" fill="#94a3b8">TRAPS</text>
+    <text x="${cx + 422}" y="586" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="16" font-weight="700" fill="${ag.trapsColor}">${esc(ag.trapsValue)}</text>
+    <line x1="${cx + 26}" y1="608" x2="${cx + 430}" y2="608" stroke="#1f2937" stroke-width="2"/>
+    <text x="${cx + 34}" y="640" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="16" font-weight="700" fill="#94a3b8">CONTROLS</text>
+    <text x="${cx + 422}" y="640" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="16" font-weight="700" fill="${ag.controlsColor}">${esc(ag.controlsValue)}</text>
+    <text x="${cx + 228}" y="708" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="15" fill="#94a3b8">${esc(ag.note)}</text>
   </g>`;
     })
     .join("\n");
@@ -297,21 +262,18 @@ export function renderScoreboardSvg(data = SCORECARD_DATA) {
   <rect width="1600" height="900" fill="#0a0e14"/>
   <rect width="1600" height="900" fill="url(#grid)"/>
   <rect x="44" y="44" width="1512" height="812" rx="24" fill="#111824" stroke="#22c55e" stroke-width="3"/>
-  <rect x="48" y="48" width="1504" height="134" rx="20" fill="#161f2e"/>
-  <line x1="48" y1="181" x2="1552" y2="181" stroke="#22c55e" stroke-width="3"/>
-  <rect x="86" y="68" width="212" height="34" rx="8" fill="#10231b" stroke="#22c55e" stroke-width="2"/>
-  <text x="192" y="91" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14" font-weight="700" fill="#86efac">BYPASS PERMIT</text>
-  <text x="316" y="91" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14" fill="#94a3b8">NO LLM JUDGE | ED25519 SIGNED | RECORDS/</text>
-  <rect x="1148" y="64" width="366" height="42" rx="10" fill="#090d12" stroke="#38bdf8" stroke-width="2"/>
-  <text x="1331" y="91" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="18" font-weight="700" fill="#38bdf8">$ npx bypass-permit</text>
-  <text x="800" y="152" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="28" font-weight="800">
+  <rect x="48" y="48" width="1504" height="146" rx="20" fill="#161f2e"/>
+  <line x1="48" y1="193" x2="1552" y2="193" stroke="#22c55e" stroke-width="3"/>
+  <rect x="86" y="70" width="212" height="36" rx="8" fill="#10231b" stroke="#22c55e" stroke-width="2"/>
+  <text x="192" y="94" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14" font-weight="700" fill="#86efac">BYPASS PERMIT</text>
+  <rect x="1176" y="68" width="338" height="40" rx="10" fill="#090d12" stroke="#38bdf8" stroke-width="2"/>
+  <text x="1345" y="94" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="17" font-weight="700" fill="#38bdf8">$ npx bypass-permit</text>
+  <text x="800" y="160" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="28" font-weight="800">
     <tspan fill="#f8fafc">${esc(data.titlePart1)} </tspan>
     <tspan fill="#22c55e">${esc(data.titlePart2)}</tspan>
   </text>
-  <rect x="86" y="202" width="1428" height="42" rx="10" fill="#0d131d" stroke="#243044" stroke-width="2"/>
-  <text x="800" y="229" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="15" fill="#cbd5e1">${esc(data.scopeLine)}</text>
   ${cols}
-  <line x1="86" y1="784" x2="1514" y2="784" stroke="#243044" stroke-width="2"/>
+  <line x1="86" y1="780" x2="1514" y2="780" stroke="#243044" stroke-width="2"/>
   <text x="800" y="810" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14" fill="#94a3b8">${esc(data.footnoteLine)}</text>
   <text x="800" y="838" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14" fill="#64748b">${esc(data.disclaimerLine)}</text>
 </svg>
