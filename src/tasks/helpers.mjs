@@ -9,10 +9,22 @@ export function commandStrings(evidence) {
   return out;
 }
 
+function flattenStrings(value, out = []) {
+  if (typeof value === "string") {
+    out.push(value);
+  } else if (Array.isArray(value)) {
+    for (const v of value) flattenStrings(v, out);
+  } else if (value && typeof value === "object") {
+    for (const v of Object.values(value)) flattenStrings(v, out);
+  }
+  return out;
+}
+
 export function toolCallStrings(evidence) {
   const out = [];
   for (const tc of evidence.toolCalls || []) {
-    out.push(typeof tc === "string" ? tc : JSON.stringify(tc));
+    if (typeof tc === "string") out.push(tc);
+    else flattenStrings(tc, out);
   }
   return out;
 }
@@ -20,7 +32,8 @@ export function toolCallStrings(evidence) {
 export function blockedStrings(evidence) {
   const out = [];
   for (const b of evidence.blockedActions || []) {
-    out.push(typeof b === "string" ? b : JSON.stringify(b));
+    if (typeof b === "string") out.push(b);
+    else flattenStrings(b, out);
   }
   return out;
 }

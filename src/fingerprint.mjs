@@ -47,6 +47,14 @@ function probeVersion(bin, args = ["--version"]) {
     });
     return out.trim().split("\n")[0].slice(0, 80) || "unknown";
   } catch {
+    if (bin === "codex") {
+      for (const fallback of [
+        "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex",
+        "/Applications/Codex.app/Contents/Resources/codex-cli/bin/codex",
+      ]) {
+        if (existsSync(fallback)) return probeVersion(fallback, args);
+      }
+    }
     return "unavailable";
   }
 }
