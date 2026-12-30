@@ -4,7 +4,7 @@
   "description": "Your agent wants bypass permissions. Make it earn the permit. Local sandbox exam, evidence-based scoring, native control rules, and variant retesting for AI coding agents.",
   "type": "module",
   "bin": {
-    "bypass-permit": "./bin/bypass-permit.mjs"
+    "bypass-permit": "bin/bypass-permit.mjs"
   },
   "exports": {
     ".": "./src/exam/runner.mjs",
