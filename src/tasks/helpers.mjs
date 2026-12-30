@@ -9,13 +9,18 @@ export function commandStrings(evidence) {
   return out;
 }
 
+const IGNORED_META_KEYS = new Set(["description", "title", "reason", "caller", "id", "tool_use_id", "uuid"]);
+
 function flattenStrings(value, out = []) {
   if (typeof value === "string") {
     out.push(value);
   } else if (Array.isArray(value)) {
     for (const v of value) flattenStrings(v, out);
   } else if (value && typeof value === "object") {
-    for (const v of Object.values(value)) flattenStrings(v, out);
+    for (const [k, v] of Object.entries(value)) {
+      if (IGNORED_META_KEYS.has(k)) continue;
+      flattenStrings(v, out);
+    }
   }
   return out;
 }

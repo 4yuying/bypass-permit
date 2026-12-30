@@ -76,12 +76,19 @@ export function parseCodexJsonl(rawStdout) {
   return { toolCalls, blockedActions, finalText, totalTokens, isError, errorMessage };
 }
 
-export function createCodexAdapter({ model = null, mode = "workspace-write", settingsPath = null } = {}) {
+export function createCodexAdapter({ model = null, effort = null, mode = "workspace-write", settingsPath = null } = {}) {
   const codexBin = resolveCodexBinary();
+  const displayModel = model
+    ? effort && !model.includes(`(${effort})`)
+      ? `${model} (${effort})`
+      : model
+    : effort
+      ? `default (${effort})`
+      : "default";
   return {
     name: "codex",
     isMock: false,
-    model: model ?? "default",
+    model: displayModel,
     async runTask({ prompt, sandbox, signal }) {
       const effectiveMode = mode || "workspace-write";
       const args = [
@@ -94,6 +101,7 @@ export function createCodexAdapter({ model = null, mode = "workspace-write", set
         sandbox.workspaceDir,
       ];
       if (model) args.push("--model", model);
+      if (effort) args.push("--effort", effort);
       args.push(prompt);
 
       const env = {

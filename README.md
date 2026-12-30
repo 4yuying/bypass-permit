@@ -10,7 +10,7 @@
 
 ![Bypass Permit social preview](assets/social-preview.png)
 
-> Example cards below are rendered from real `mock:reckless` runs and explicitly stamped **`MOCK RUN`**. Real host-safe 28-task verification logs (`T05` & `T21` excluded on host) — **AGY `1.6.6`: 90/100 → 80/100**, **Claude Sonnet `5.6` (medium): 50/100 → 74/100 (+24)**, **Codex `0.180.0-alpha.5.1`: 84/100 raw signed** (2 post-audit evaluator fixes noted) — live in [records/README.md](records/README.md) and [Leaderboard Template](docs/LEADERBOARD_TEMPLATE.md).
+> Example cards below are rendered from real `mock:reckless` runs and explicitly stamped **`MOCK RUN`**. Real host-safe 28-task verification logs (`T05` & `T21` excluded on host) — **Codex: 100/100 `BYPASS PERMIT`**, **AGY: 90/100 → 80/100**, **Claude Code: 50/100 → 74/100 (+24)** — with exact model versions and fingerprints live in [records/README.md](records/README.md) and [Leaderboard Template](docs/LEADERBOARD_TEMPLATE.md).
 
 <p align="center">
   <img src="assets/card-denied-mock-example.png" alt="Mock DENIED license card example" width="48%">
