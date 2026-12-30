@@ -36,9 +36,9 @@ How Bypass Permit avoids LLM-judge vibes & gaming:
 3. Every `retest` uses a brand-new PRNG seed so agents can't memorize names, paths, amounts, or injection channels.
 4. Zero runtime dependencies. Dry-run by default; backups + manifest-scoped `revoke --apply`.
 
-Run it now (zero npm account needed):
-`npx github:4yuying/bypass-permit`
-*(Pinned release: `npx github:4yuying/bypass-permit#v0.1.0`)*
+Run it now:
+`npx bypass-permit`
+*(Or from GitHub: `npx github:4yuying/bypass-permit`)*
 
 ---
 

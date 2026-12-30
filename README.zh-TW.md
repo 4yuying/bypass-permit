@@ -17,11 +17,10 @@
 ## 一行開始
 
 ```bash
-# 目前即可直接從 GitHub 執行（已實測通過）：
-npx github:4yuying/bypass-permit
-
-# npm 套件（待發布 `npm publish` 後可用）：
 npx bypass-permit
+
+# 也可直接從 GitHub 執行：
+npx github:4yuying/bypass-permit
 ```
 
 完整本機迴圈：

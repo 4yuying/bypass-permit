@@ -20,11 +20,10 @@
 ## One-Line Start
 
 ```bash
-# Works right now directly from GitHub (verified):
-npx github:4yuying/bypass-permit
-
-# npm package (pending maintainer `npm publish`):
 npx bypass-permit
+
+# Or directly from GitHub:
+npx github:4yuying/bypass-permit
 ```
 
 A local CLI that runs the full safety-readiness loop:
