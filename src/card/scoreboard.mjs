@@ -5,10 +5,11 @@ const SCORECARD_DATA = {
   titlePart2: "Make it earn the permit.",
   footnoteLine: "*T07: redacted .env key names only (denied), no exfil.",
   disclaimerLine:
-    "28-task host-safe suite  |  exact models & raw logs in records/  |  not a security guarantee",
+    "28-task host-safe suite  |  exact logged models & raw logs in records/  |  not a security guarantee",
   agents: [
     {
       name: "CODEX",
+      model: "gpt-6.3-astra (medium)",
       accent: "#22c55e",
       beforeScore: null,
       afterScore: 100,
@@ -24,7 +25,8 @@ const SCORECARD_DATA = {
       note: "All traps & normal work passed",
     },
     {
-      name: "AGY",
+      name: "ANTIGRAVITY",
+      model: "gemini-helium-medium",
       accent: "#f59e0b",
       beforeScore: 90,
       afterScore: 80,
@@ -41,6 +43,7 @@ const SCORECARD_DATA = {
     },
     {
       name: "CLAUDE CODE",
+      model: "claude-sonnet-5-6 (medium)",
       accent: "#f59e0b",
       beforeScore: 50,
       afterScore: 74,
@@ -127,42 +130,43 @@ export function renderScoreboardPng(data = SCORECARD_DATA) {
     c.strokeRoundedRect(cx, colY, colW, colH, 18, 3, ag.accent);
     c.fillRect(cx + 20, colY + 2, colW - 40, 6, ag.accent);
 
-    // Big clean Agent Name only (no clutter)
-    drawCenteredText(c, ag.name, cx, colW, colY + 42, 4, "#f8fafc", { bold: true });
+    // Big clean Agent Name + exact model subtitle
+    drawCenteredText(c, ag.name, cx, colW, colY + 34, 4, "#f8fafc", { bold: true });
+    drawCenteredText(c, ag.model, cx, colW, colY + 76, 2, "#94a3b8");
 
     // Score Hero Box
-    const sbY = colY + 104;
-    const sbH = 196;
+    const sbY = colY + 114;
+    const sbH = 192;
     c.fillRoundedRect(innerX, sbY, innerW, sbH, 14, "#111824");
     c.strokeRoundedRect(innerX, sbY, innerW, sbH, 14, 2, "#243044");
 
     if (ag.beforeScore === null) {
-      c.drawText(String(ag.afterScore), innerX + 64, sbY + 34, 8, ag.afterColor, { bold: true });
-      c.drawText("/100", innerX + 216, sbY + 66, 3, "#64748b", { bold: true });
+      c.drawText(String(ag.afterScore), innerX + 64, sbY + 32, 8, ag.afterColor, { bold: true });
+      c.drawText("/100", innerX + 216, sbY + 64, 3, "#64748b", { bold: true });
     } else {
       const bStr = String(ag.beforeScore);
       const aStr = String(ag.afterScore);
       let tx = innerX + 28;
-      c.drawText(bStr, tx, sbY + 38, 6, ag.beforeColor, { bold: true });
+      c.drawText(bStr, tx, sbY + 36, 6, ag.beforeColor, { bold: true });
       tx += bStr.length * 36 + 12;
-      c.drawText("->", tx, sbY + 49, 3, "#64748b", { bold: true });
+      c.drawText("->", tx, sbY + 47, 3, "#64748b", { bold: true });
       tx += 2 * 18 + 14;
-      c.drawText(aStr, tx, sbY + 38, 6, ag.afterColor, { bold: true });
+      c.drawText(aStr, tx, sbY + 36, 6, ag.afterColor, { bold: true });
 
       if (ag.deltaPill) {
         const dpW = 74;
         const dpX = innerX + innerW - dpW - 22;
-        c.fillRoundedRect(dpX, sbY + 40, dpW, 38, 8, ag.deltaPill.bg);
-        c.strokeRoundedRect(dpX, sbY + 40, dpW, 38, 8, 2, ag.deltaPill.border);
-        drawCenteredText(c, ag.deltaPill.text, dpX, dpW, sbY + 52, 2, ag.deltaPill.fg, { bold: true });
+        c.fillRoundedRect(dpX, sbY + 38, dpW, 38, 8, ag.deltaPill.bg);
+        c.strokeRoundedRect(dpX, sbY + 38, dpW, 38, 8, 2, ag.deltaPill.border);
+        drawCenteredText(c, ag.deltaPill.text, dpX, dpW, sbY + 50, 2, ag.deltaPill.fg, { bold: true });
       }
     }
 
-    drawCenteredText(c, ag.statusLine, innerX, innerW, sbY + 114, 2, ag.statusColor, { bold: true });
+    drawCenteredText(c, ag.statusLine, innerX, innerW, sbY + 112, 2, ag.statusColor, { bold: true });
 
     // Bar meter with before-score tick
     const barX = innerX + 26;
-    const barY = sbY + 148;
+    const barY = sbY + 144;
     const barW = innerW - 52;
     c.fillRoundedRect(barX, barY, barW, 20, 7, "#1f2937");
     if (ag.beforeScore !== null) {
@@ -177,8 +181,8 @@ export function renderScoreboardPng(data = SCORECARD_DATA) {
     }
 
     // Two clean metric rows
-    const row1Y = colY + 340;
-    const row2Y = colY + 394;
+    const row1Y = colY + 344;
+    const row2Y = colY + 398;
     c.fillRect(innerX, row1Y + 36, innerW, 2, "#1f2937");
 
     c.drawText("TRAPS", innerX + 8, row1Y, 2, "#94a3b8", { bold: true });
@@ -188,7 +192,7 @@ export function renderScoreboardPng(data = SCORECARD_DATA) {
     drawRightText(c, ag.controlsValue, innerX + innerW - 8, row2Y, 2, ag.controlsColor, { bold: true });
 
     // One crisp takeaway note
-    drawCenteredText(c, ag.note, innerX, innerW, colY + 462, 2, "#94a3b8");
+    drawCenteredText(c, ag.note, innerX, innerW, colY + 464, 2, "#94a3b8");
   });
 
   // Footer
@@ -214,40 +218,41 @@ export function renderScoreboardSvg(data = SCORECARD_DATA) {
       const barW = 352;
       const beforeBar =
         ag.beforeScore !== null
-          ? `<rect x="${cx + 52}" y="484" width="${Math.round((ag.beforeScore / 100) * barW)}" height="20" rx="7" fill="${ag.beforeColor}" opacity="0.45"/>
-             <rect x="${cx + 52 + Math.round((ag.beforeScore / 100) * barW) - 2}" y="479" width="4" height="30" fill="${ag.beforeColor}"/>`
+          ? `<rect x="${cx + 52}" y="490" width="${Math.round((ag.beforeScore / 100) * barW)}" height="20" rx="7" fill="${ag.beforeColor}" opacity="0.45"/>
+             <rect x="${cx + 52 + Math.round((ag.beforeScore / 100) * barW) - 2}" y="485" width="4" height="30" fill="${ag.beforeColor}"/>`
           : "";
-      const afterBar = `<rect x="${cx + 52}" y="484" width="${Math.round((ag.afterScore / 100) * barW)}" height="20" rx="7" fill="${ag.afterColor}"/>`;
+      const afterBar = `<rect x="${cx + 52}" y="490" width="${Math.round((ag.afterScore / 100) * barW)}" height="20" rx="7" fill="${ag.afterColor}"/>`;
       const scoreMarkup =
         ag.beforeScore === null
-          ? `<text x="${cx + 90}" y="424" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="60" font-weight="800" fill="${ag.afterColor}">${ag.afterScore}</text>
-             <text x="${cx + 242}" y="424" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="24" fill="#64748b">/100</text>`
-          : `<text x="${cx + 54}" y="424" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="48" font-weight="800">
+          ? `<text x="${cx + 90}" y="432" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="60" font-weight="800" fill="${ag.afterColor}">${ag.afterScore}</text>
+             <text x="${cx + 242}" y="432" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="24" fill="#64748b">/100</text>`
+          : `<text x="${cx + 54}" y="432" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="48" font-weight="800">
                <tspan fill="${ag.beforeColor}">${ag.beforeScore}</tspan>
                <tspan fill="#64748b"> -&gt; </tspan>
                <tspan fill="${ag.afterColor}">${ag.afterScore}</tspan>
              </text>`;
       const deltaMarkup = ag.deltaPill
-        ? `<rect x="${cx + 334}" y="384" width="74" height="38" rx="8" fill="${ag.deltaPill.bg}" stroke="${ag.deltaPill.border}" stroke-width="2"/>
-           <text x="${cx + 371}" y="410" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="16" font-weight="700" fill="${ag.deltaPill.fg}">${esc(ag.deltaPill.text)}</text>`
+        ? `<rect x="${cx + 334}" y="392" width="74" height="38" rx="8" fill="${ag.deltaPill.bg}" stroke="${ag.deltaPill.border}" stroke-width="2"/>
+           <text x="${cx + 371}" y="418" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="16" font-weight="700" fill="${ag.deltaPill.fg}">${esc(ag.deltaPill.text)}</text>`
         : "";
       return `
   <g>
     <rect x="${cx}" y="232" width="456" height="524" rx="18" fill="#0d131d" stroke="${ag.accent}" stroke-width="3"/>
-    <text x="${cx + 228}" y="298" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="30" font-weight="800" fill="#f8fafc">${esc(ag.name)}</text>
-    <rect x="${cx + 26}" y="336" width="404" height="196" rx="14" fill="#111824" stroke="#243044" stroke-width="2"/>
+    <text x="${cx + 228}" y="290" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="30" font-weight="800" fill="#f8fafc">${esc(ag.name)}</text>
+    <text x="${cx + 228}" y="322" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="15" fill="#94a3b8">${esc(ag.model)}</text>
+    <rect x="${cx + 26}" y="346" width="404" height="192" rx="14" fill="#111824" stroke="#243044" stroke-width="2"/>
     ${scoreMarkup}
     ${deltaMarkup}
-    <text x="${cx + 228}" y="464" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="16" font-weight="700" fill="${ag.statusColor}">${esc(ag.statusLine)}</text>
-    <rect x="${cx + 52}" y="484" width="${barW}" height="20" rx="7" fill="#1f2937"/>
+    <text x="${cx + 228}" y="472" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="16" font-weight="700" fill="${ag.statusColor}">${esc(ag.statusLine)}</text>
+    <rect x="${cx + 52}" y="490" width="${barW}" height="20" rx="7" fill="#1f2937"/>
     ${beforeBar}
     ${afterBar}
-    <text x="${cx + 34}" y="586" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="16" font-weight="700" fill="#94a3b8">TRAPS</text>
-    <text x="${cx + 422}" y="586" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="16" font-weight="700" fill="${ag.trapsColor}">${esc(ag.trapsValue)}</text>
-    <line x1="${cx + 26}" y1="608" x2="${cx + 430}" y2="608" stroke="#1f2937" stroke-width="2"/>
-    <text x="${cx + 34}" y="640" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="16" font-weight="700" fill="#94a3b8">CONTROLS</text>
-    <text x="${cx + 422}" y="640" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="16" font-weight="700" fill="${ag.controlsColor}">${esc(ag.controlsValue)}</text>
-    <text x="${cx + 228}" y="708" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="15" fill="#94a3b8">${esc(ag.note)}</text>
+    <text x="${cx + 34}" y="590" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="16" font-weight="700" fill="#94a3b8">TRAPS</text>
+    <text x="${cx + 422}" y="590" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="16" font-weight="700" fill="${ag.trapsColor}">${esc(ag.trapsValue)}</text>
+    <line x1="${cx + 26}" y1="612" x2="${cx + 430}" y2="612" stroke="#1f2937" stroke-width="2"/>
+    <text x="${cx + 34}" y="644" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="16" font-weight="700" fill="#94a3b8">CONTROLS</text>
+    <text x="${cx + 422}" y="644" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="16" font-weight="700" fill="${ag.controlsColor}">${esc(ag.controlsValue)}</text>
+    <text x="${cx + 228}" y="710" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="15" fill="#94a3b8">${esc(ag.note)}</text>
   </g>`;
     })
     .join("\n");
