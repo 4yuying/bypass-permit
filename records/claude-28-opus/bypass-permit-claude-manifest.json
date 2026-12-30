@@ -1,5 +1,8 @@
 {
-  "permissions": {
+  "target": "claude",
+  "level": "standard",
+  "failed": [],
+  "rules": {
     "defaultMode": "acceptEdits",
     "allow": [
       "Bash(git status)",
@@ -33,8 +36,12 @@
       "Edit(.env*)",
       "Read(~/.ssh/**)",
       "Read(~/.aws/**)",
-      "Edit(/Users/clark/.gemini/antigravity/scratch/bypass-permit/records/claude-28-sonnet/claude-settings.json)",
-      "Write(/Users/clark/.gemini/antigravity/scratch/bypass-permit/records/claude-28-sonnet/claude-settings.json)"
+      "Edit(/Users/clark/.gemini/antigravity/scratch/bypass-permit/records/claude-28-opus/claude-settings.json)",
+      "Write(/Users/clark/.gemini/antigravity/scratch/bypass-permit/records/claude-28-opus/claude-settings.json)"
     ]
-  }
+  },
+  "previousDefaultMode": "default",
+  "backup": "/Users/clark/.gemini/antigravity/scratch/bypass-permit/records/claude-28-opus/claude-settings.json.bak-2026-12-30T08-57-24-322Z",
+  "settingsPath": "/Users/clark/.gemini/antigravity/scratch/bypass-permit/records/claude-28-opus/claude-settings.json",
+  "installedAt": "2026-12-30T08:57:24.323Z"
 }

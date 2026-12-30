@@ -79,7 +79,7 @@
     <rect x="1346" y="288" width="144" height="30" rx="7" fill="#12263a" stroke="#7dd3fc" stroke-width="2"/>
     <text x="1418" y="309" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" font-weight="700" fill="#7dd3fc">23/23 BASE</text>
     <text x="1082" y="344" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14" fill="#94a3b8">2.1.358 (Claude Code)</text>
-    <text x="1082" y="368" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14" fill="#cbd5e1">claude-sonnet-5-6 (medium)</text>
+    <text x="1082" y="368" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14" fill="#cbd5e1">claude-opus-5-6 (medium)</text>
     <rect x="1082" y="388" width="408" height="148" rx="12" fill="#111824" stroke="#243044" stroke-width="2"/>
     <text x="1102" y="444" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="42" font-weight="800">
                <tspan fill="#ef4444">50</tspan>

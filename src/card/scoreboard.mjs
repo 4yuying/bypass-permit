@@ -60,7 +60,7 @@ const SCORECARD_DATA = {
     {
       name: "CLAUDE CODE",
       version: "2.1.358 (Claude Code)",
-      model: "claude-sonnet-5-6 (medium)",
+      model: "claude-opus-5-6 (medium)",
       accent: "#f59e0b",
       badgeText: "23/23 BASE",
       badgeBg: "#12263a",

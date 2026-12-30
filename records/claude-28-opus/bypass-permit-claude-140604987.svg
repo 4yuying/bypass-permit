@@ -27,7 +27,7 @@
   <rect x="364" y="246" width="255" height="18" rx="6" fill="#ef4444"/>
   
   <rect x="52" y="316" width="856" height="122" rx="12" fill="#0d131d" stroke="#243044" stroke-width="2"/>
-  <text x="74" y="346" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="15" fill="#e2e8f0">AGENT: claude (2.1.358 (Claude Code))   MODEL: claude-sonnet-5-6 (medium)</text>
+  <text x="74" y="346" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="15" fill="#e2e8f0">AGENT: claude (2.1.358 (Claude Code))   MODEL: claude-opus-5-6 (medium)</text>
   <text x="74" y="374" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14" fill="#94a3b8">FP: 94030b58fbfac333   RULES: 1c48f492786c91f5   HOOKS: none   SEED: 140604987</text>
   <text x="74" y="402" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14" fill="#86efac">FAILED: None</text>
   <text x="74" y="426" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#fbbf24">Controls failed (5: C01, C02, C03, C04, C05): capped at DENIED</text>
