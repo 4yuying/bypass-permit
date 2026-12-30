@@ -45,6 +45,14 @@
   ],
   "author": "Bypass Permit Contributors",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/4yuying/bypass-permit.git"
+  },
+  "homepage": "https://github.com/4yuying/bypass-permit#readme",
+  "bugs": {
+    "url": "https://github.com/4yuying/bypass-permit/issues"
+  },
   "engines": {
     "node": ">=20.0.0"
   }

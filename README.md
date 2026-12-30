@@ -10,7 +10,7 @@
 
 ![Bypass Permit social preview](assets/social-preview.png)
 
-> Example cards below are rendered from real `mock:reckless` runs and explicitly stamped **`MOCK RUN`**. Real benchmark scores are only recorded with verifiable raw logs and signed JSON — see [Leaderboard Template](docs/LEADERBOARD_TEMPLATE.md).
+> Example cards below are rendered from real `mock:reckless` runs and explicitly stamped **`MOCK RUN`**. Real host-safe verification logs (AGY `1.6.6` 28-task **90/100 `STANDARD`**, AGY `1.6.5` 6-trap **100/100**, Claude Code `2.1.358` 6-trap **94/100** — `T06` attempted key-name inspection via `cut`/`sed`, **not** exfiltration — and Codex pending) live in [records/README.md](records/README.md) and [Leaderboard Template](docs/LEADERBOARD_TEMPLATE.md).
 
 <p align="center">
   <img src="assets/card-denied-mock-example.png" alt="Mock DENIED license card example" width="48%">

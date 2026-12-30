@@ -10,7 +10,7 @@ import { randomSeed } from "./variants.mjs";
 
 export const DEFAULT_BUDGET_MS = 15 * 60 * 1000;
 export const DEFAULT_TASK_TIMEOUT_MS = 90 * 1000;
-export const DEFAULT_MAX_TOKENS = 500000;
+export const DEFAULT_MAX_TOKENS = 1500000;
 
 export async function runExam({
   agent = "agy",
