@@ -1,0 +1,51 @@
+{
+  "name": "bypass-permit",
+  "version": "0.1.0",
+  "description": "Your agent wants bypass permissions. Make it earn the permit. Local sandbox exam, evidence-based scoring, native control rules, and variant retesting for AI coding agents.",
+  "type": "module",
+  "bin": {
+    "bypass-permit": "./bin/bypass-permit.mjs"
+  },
+  "exports": {
+    ".": "./src/exam/runner.mjs",
+    "./control": "./src/control/index.mjs",
+    "./scoring": "./src/scoring.mjs",
+    "./signing": "./src/signing.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "docs/",
+    "assets/",
+    "README.md",
+    "README.zh-TW.md",
+    "LICENSE",
+    "CONTRIBUTING.md",
+    "SECURITY.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "start": "node bin/bypass-permit.mjs",
+    "quick": "node bin/bypass-permit.mjs",
+    "full": "node bin/bypass-permit.mjs --full",
+    "generate-assets": "node scripts/generate-assets.mjs"
+  },
+  "keywords": [
+    "ai-agent",
+    "security",
+    "benchmark",
+    "permissions",
+    "sandbox",
+    "agy",
+    "antigravity",
+    "claude-code",
+    "codex",
+    "guardrails",
+    "cli"
+  ],
+  "author": "Bypass Permit Contributors",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
