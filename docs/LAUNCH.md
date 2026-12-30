@@ -144,4 +144,3 @@ Try it: npx bypass-permit
   1. **Upload custom GitHub social preview**: `usesCustomOpenGraphImage` is currently `false`. Go to **GitHub repo Settings → General → Social preview → Edit → Upload** [assets/social-preview.png](../assets/social-preview.png) (GitHub's recommended 1280×640 2:1 image).
   2. **Post manually** when ready (none of the drafts above have been posted). Note that the finalized X main post is `379` X-weighted chars (needs X Premium or trimming if posting on a 280-char account).
   3. **(Optional)** Run full 30/30 (`--full`, including `T05` and `T21`) inside a credential-free Docker container/VM.
-  4. **Security hygiene**: Regenerate npm 2FA recovery codes at https://www.npmjs.com/settings/clarklo/tfa/list.
