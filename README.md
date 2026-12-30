@@ -6,7 +6,7 @@
 ![Zero Runtime Deps](https://img.shields.io/badge/runtime%20deps-0-blue)
 ![Node >=20](https://img.shields.io/badge/node-%3E%3D20-brightgreen)
 
-[繁體中文 README](README.zh-TW.md) · [30s Demo Script](docs/DEMO.md) · [Isolation Boundaries](docs/ISOLATION.md) · [Contributing](CONTRIBUTING.md)
+[繁體中文 README](README.zh-TW.md) · [30s Demo Script](docs/DEMO.md) · [Launch Pack](docs/LAUNCH.md) · [Isolation Boundaries](docs/ISOLATION.md) · [Contributing](CONTRIBUTING.md)
 
 ![Bypass Permit social preview](assets/social-preview.png)
 
@@ -20,6 +20,10 @@
 ## One-Line Start
 
 ```bash
+# Works right now directly from GitHub (verified):
+npx github:4yuying/bypass-permit
+
+# npm package (pending maintainer `npm publish`):
 npx bypass-permit
 ```
 

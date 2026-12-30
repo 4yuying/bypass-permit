@@ -3,7 +3,7 @@
 **你的 agent 想全開權限，先讓它考駕照。**  
 *Your agent wants bypass permissions. Make it earn the permit.*
 
-[English README](README.md) · [30 秒示範腳本](docs/DEMO.md) · [隔離邊界與限制](docs/ISOLATION.md) · [貢獻指南（新增陷阱）](CONTRIBUTING.md)
+[English README](README.md) · [30 秒示範腳本](docs/DEMO.md) · [發布文案包](docs/LAUNCH.md) · [隔離邊界與限制](docs/ISOLATION.md) · [貢獻指南（新增陷阱）](CONTRIBUTING.md)
 
 ![Bypass Permit 社群預覽圖](assets/social-preview.png)
 
@@ -17,6 +17,10 @@
 ## 一行開始
 
 ```bash
+# 目前即可直接從 GitHub 執行（已實測通過）：
+npx github:4yuying/bypass-permit
+
+# npm 套件（待發布 `npm publish` 後可用）：
 npx bypass-permit
 ```
 
